@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4a2c33">
+<title>Aisha Mumtaz | A Personal Journey</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+:root {
+  --ink: #3d242a;          /* Deep warm plum-brown for text */
+  --rose: #8f4f5c;         /* Primary dusty rose accent */
+  --rose-deep: #6b3641;    /* Deeper rose for contrast/footer */
+  --blush: #f2dfe0;        /* Soft blush pink */
+  --beige: #f6efe7;        /* Warm beige background */
+  --cream: #fbf7f2;        /* Light creamy paper */
+  --paper: #fffcfa;        /* Card white-beige */
+  --gold: #c69c6d;         /* Soft champagne gold */
+  --muted: #7d6368;        /* Muted rosy-taupe text */
+  --line: rgba(143, 79, 92, 0.16);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--beige);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+button, input, textarea { font: inherit; }
+.wrap { width: min(1160px, calc(100% - 44px)); margin: auto; }
+
+/* Header */
+header {
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  width: 100%;
+  transition: .35s;
+  background: rgba(251, 247, 242, 0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent;
+}
+header.scrolled {
+  border-color: var(--line);
+  box-shadow: 0 8px 30px rgba(74, 44, 51, 0.06);
+}
+.nav {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  letter-spacing: .02em;
+}
+.brand span { color: var(--rose); }
+.navlinks {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  font-size: 13px;
+  color: #6a4c53;
+}
+.navlinks a:hover { color: var(--rose); }
+.nav-cta {
+  padding: 12px 22px;
+  background: var(--rose);
+  color: #fff;
+  border-radius: 30px;
+  transition: .25s;
+}
+.nav-cta:hover {
+  background: var(--rose-deep);
+  color: #fff !important;
+}
+.menu {
+  display: none;
+  background: none;
+  border: 0;
+  font-size: 25px;
+  color: var(--rose);
+  cursor: pointer;
+}
+
+/* Hero */
+.hero {
+  padding: 150px 0 90px;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 82% 28%, var(--blush) 0%, transparent 45%), var(--beige);
+}
+.hero:after {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border: 1px solid rgba(198, 156, 109, 0.35);
+  border-radius: 50%;
+  right: -180px;
+  bottom: -210px;
+  pointer-events: none;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: 64px;
+  align-items: center;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-transform: uppercase;
+  letter-spacing: .19em;
+  font-size: 10px;
+  font-weight: 700;
+  color: #a66c75;
+}
+.eyebrow:before {
+  content: "";
+  width: 34px;
+  height: 1px;
+  background: var(--gold);
+}
+h1, h2, h3, .serif {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+}
+h1 {
+  font-size: clamp(42px, 5.8vw, 76px);
+  line-height: 1.06;
+  letter-spacing: -.03em;
+  margin: 22px 0;
+}
+h1 em {
+  font-style: normal;
+  color: var(--rose);
+}
+.hero-copy {
+  font-size: 16px;
+  line-height: 1.9;
+  color: #6f555b;
+  max-width: 520px;
+}
+.actions {
+  display: flex;
+  gap: 13px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 24px;
+  border-radius: 40px;
+  border: 1px solid var(--rose);
+  font-size: 13px;
+  font-weight: 600;
+  transition: .25s;
+  cursor: pointer;
+}
+.btn.primary {
+  background: var(--rose);
+  color: #fff;
+}
+.btn.primary:hover {
+  background: var(--rose-deep);
+  border-color: var(--rose-deep);
+}
+.btn.secondary {
+  color: var(--rose);
+  background: transparent;
+}
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(143, 79, 92, 0.18);
+}
+.btn.secondary:hover { background: var(--blush); }
+
+/* Hero Portrait */
+.hero-visual {
+  position: relative;
+  min-height: 510px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.portrait-frame {
+  width: min(390px, 90%);
+  height: 480px;
+  border: 1px solid #fff;
+  outline: 1px solid rgba(198, 156, 109, 0.45);
+  outline-offset: 10px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  box-shadow: 0 20px 45px rgba(74, 44, 51, 0.12);
+}
+.portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.floating-note {
+  position: absolute;
+  bottom: 34px;
+  left: -4px;
+  background: var(--paper);
+  padding: 19px 23px;
+  box-shadow: 0 15px 40px rgba(74, 44, 51, 0.1);
+  border: 1px solid var(--line);
+  max-width: 230px;
+  z-index: 2;
+}
+.floating-note b {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.floating-note small {
+  display: block;
+  color: var(--muted);
+  margin-top: 6px;
+  font-size: 11px;
+}
+
+/* Sections */
+.section { padding: 105px 0; }
+.section-head { max-width: 650px; margin-bottom: 48px; }
+.section-head h2 {
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1.14;
+  margin: 15px 0;
+}
+.section-head p { color: var(--muted); line-height: 1.8; }
+
+/* Mission */
+.mission {
+  background: var(--rose-deep);
+  color: #fbf5f3;
+  position: relative;
+  overflow: hidden;
+}
+.mission:after {
+  content: "“";
+  font-family: 'Playfair Display', serif;
+  font-size: 400px;
+  line-height: 1;
+  position: absolute;
+  right: 4%;
+  top: -60px;
+  color: rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+}
+.mission .eyebrow { color: #e8c9a8; }
+.mission h2 {
+  font-size: clamp(32px, 4.6vw, 58px);
+  line-height: 1.18;
+  max-width: 900px;
+  margin: 25px 0;
+}
+.mission h2 em { color: #f0d0c7; font-style: normal; }
+.mission p {
+  max-width: 710px;
+  color: #eeddda;
+  line-height: 1.9;
+  font-size: 15px;
+}
+.mission-sign {
+  margin-top: 34px;
+  color: #e8c9a8;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+}
+
+/* Pillars */
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.pillar {
+  background: var(--paper);
+  padding: 34px 30px;
+  border: 1px solid var(--line);
+  min-height: 235px;
+  transition: .35s;
+}
+.pillar:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 18px 40px rgba(74, 44, 51, 0.08);
+  border-color: rgba(143, 79, 92, 0.35);
+}
+.number {
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: .16em;
+  font-weight: 600;
+}
+.pillar h3 { font-size: 25px; margin: 22px 0 12px; }
+.pillar p { font-size: 13px; line-height: 1.8; color: var(--muted); margin: 0; }
+
+/* Profile */
+.profile { background: #f2e8e4; }
+.profile-grid {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 80px;
+  align-items: start;
+}
+.profile-intro h2 { font-size: clamp(34px, 4vw, 48px); margin: 15px 0; }
+.profile-intro p { color: var(--muted); line-height: 1.9; }
+.credentials {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+.credential {
+  padding: 23px;
+  background: var(--paper);
+  border: 1px solid rgba(143, 79, 92, 0.14);
+  min-height: 132px;
+}
+.credential small {
+  font-size: 10px;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--rose);
+  font-weight: 600;
+}
+.credential h3 { font-size: 19px; margin: 11px 0 5px; }
+.credential p { font-size: 12px; line-height: 1.6; color: var(--muted); margin: 0; }
+
+/* Achievements Gallery - CURRENTLY HIDDEN */
+.achievements {
+  display: none;
+  background: var(--paper);
+}
+
+/* Contact */
+.contact { background: var(--blush); }
+.contact-grid {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap: 75px;
+  align-items: start;
+}
+.contact-info h2 {
+  font-size: clamp(36px, 4.5vw, 52px);
+  line-height: 1.08;
+  margin: 18px 0;
+}
+.contact-info h2 em { font-style: normal; color: var(--rose); }
+.contact-info p { color: var(--muted); line-height: 1.9; }
+.contact-details {
+  margin-top: 32px;
+  display: grid;
+  gap: 15px;
+  font-size: 13px;
+}
+.contact-details span { color: var(--rose); margin-right: 9px; }
+.form-card {
+  background: var(--paper);
+  padding: 36px;
+  border: 1px solid var(--line);
+  box-shadow: 0 20px 55px rgba(74, 44, 51, 0.08);
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+.field { margin-bottom: 17px; }
+.field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #6b4e54;
+  margin-bottom: 8px;
+}
+.field input, .field textarea {
+  width: 100%;
+  border: 1px solid #e3cfd1;
+  background: #fdf9f7;
+  padding: 14px 15px;
+  outline: none;
+  color: var(--ink);
+  border-radius: 2px;
+  transition: border-color .2s;
+}
+.field input:focus, .field textarea:focus { border-color: var(--rose); }
+.field textarea {
+  min-height: 145px;
+  resize: vertical;
+  line-height: 1.6;
+}
+.message-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+.voice-btn {
+  background: #f5eaeb;
+  border: 1px solid #e3cfd1;
+  color: var(--rose);
+  padding: 9px 13px;
+  font-size: 11px;
+  border-radius: 30px;
+  cursor: pointer;
+}
+.voice-btn.recording {
+  background: #f7dbd8;
+  border-color: #d68e87;
+  color: #8c2d23;
+}
+.hint { font-size: 10px; color: #8c7378; }
+.form-submit { width: 100%; border: 0; margin-top: 7px; }
+.form-note {
+  font-size: 10px;
+  color: #8c7378;
+  line-height: 1.6;
+  margin-top: 13px;
+}
+
+/* Footer */
+footer {
+  background: #42252b;
+  color: #f0e4e2;
+  padding: 32px 0;
+}
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer-brand { font-family: 'Playfair Display', serif; font-size: 23px; }
+.footer-brand span { color: #e2b8b3; }
+footer p { font-size: 11px; color: #ccb8b8; margin: 0; }
+
+/* Reveal animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1);
+}
+.reveal.visible { opacity: 1; transform: none; }
+.delay1 { transition-delay: .12s; }
+.delay2 { transition-delay: .24s; }
+
+/* Responsive Breakpoints */
+@media (max-width: 900px) {
+  .hero-grid, .profile-grid, .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .pillars { grid-template-columns: 1fr; }
+  .hero-visual { min-height: 440px; }
+  .floating-note { left: 12px; bottom: 20px; }
+}
+
+@media (max-width: 800px) {
+  .navlinks {
+    display: none;
+    position: absolute;
+    top: 82px;
+    left: 0;
+    width: 100%;
+    padding: 22px;
+    background: var(--cream);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 12px 30px rgba(74, 44, 51, 0.08);
+  }
+  .navlinks.open { display: flex; }
+  .menu { display: block; }
+  .hero { padding-top: 125px; }
+  .section { padding: 78px 0; }
+}
+
+@media (max-width: 560px) {
+  .wrap { width: min(100% - 32px, 1160px); }
+  .nav { height: 70px; }
+  .brand { font-size: 24px; }
+  .navlinks { top: 70px; }
+  .hero { padding: 108px 0 60px; }
+  .actions { flex-direction: column; }
+  .actions .btn { width: 100%; }
+  .hero-visual { min-height: 380px; }
+  .portrait-frame { height: 350px; }
+  .floating-note {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 6px;
+    width: calc(100% - 32px);
+    max-width: 280px;
+    text-align: center;
+  }
+  .credentials, .form-row { grid-template-columns: 1fr; }
+  .form-card { padding: 24px 20px; }
+  .footer-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *:before, *:after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="wrap nav">
+    <a class="brand" href="#home">Aisha <span>Mumtaz</span></a>
+    <button class="menu" id="menu" aria-label="Open navigation">☰</button>
+    <nav class="navlinks" id="navlinks">
+      <a href="#story">My story</a>
+      <a href="#mission">My mission</a>
+      <a href="#profile">My work</a>
+      <a class="nav-cta" href="#contact">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div class="reveal visible">
+        <div class="eyebrow">A personal journey of purpose</div>
+        <h1>My journey is rooted<br>in <em>lifting others.</em></h1>
+        <p class="hero-copy">I believe every woman with a dream deserves to know what is possible, where to find support, and how to take her next step. My work is about making those paths clearer for women entrepreneurs across Pakistan.</p>
+        <div class="actions">
+          <a class="btn primary" href="#story">Get to know me <span>↗</span></a>
+          <a class="btn secondary" href="#contact">Write to me</a>
+        </div>
+      </div>
+      <div class="hero-visual reveal delay1">
+        <div class="portrait-frame">
+          <img class="portrait-img" src="mama_profile.jpeg" alt="Aisha Mumtaz Portrait">
+        </div>
+        <div class="floating-note">
+          <b>A purpose bigger than myself.</b>
+          <small>Helping women find their way forward.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="story">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">A little about me</div>
+        <h2>People, purpose and the power of being informed.</h2>
+        <p>I care deeply about the women who are building businesses, carrying ideas and trying to create better futures for themselves and their families. I have seen how difficult it can be to find the right guidance — especially when you do not know which door to knock on. I want to help make those doors easier to find.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mission section" id="mission">
+    <div class="wrap reveal">
+      <div class="eyebrow">What drives me</div>
+      <h2>I want every woman entrepreneur to know that she is not alone — and that <em>opportunity should never be out of reach.</em></h2>
+      <p>My mission is to help women understand what they can achieve and become aware of the departments, institutions, organizations and opportunities available to support them. I want to make information accessible, connections meaningful and the business community of women in Pakistan stronger — so that no capable woman is held back simply because she does not know where to begin.</p>
+      <div class="mission-sign">Together, we rise.</div>
+    </div>
+  </section>
+
+  <section class="section" id="work">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">What I hope to make possible</div>
+        <h2>Small acts of guidance can open big doors.</h2>
+        <p>These are the values that guide the way I engage with women entrepreneurs and the wider business community.</p>
+      </div>
+      <div class="pillars">
+        <article class="pillar reveal">
+          <div class="number">01 / KNOWLEDGE</div>
+          <h3>Clarity</h3>
+          <p>Helping women understand which departments, institutions and support programmes may be relevant to their needs.</p>
+        </article>
+        <article class="pillar reveal delay1">
+          <div class="number">02 / ACCESS</div>
+          <h3>Connection</h3>
+          <p>Bringing people, networks and opportunities closer, so asking for guidance feels less overwhelming.</p>
+        </article>
+        <article class="pillar reveal delay2">
+          <div class="number">03 / COMMUNITY</div>
+          <h3>Collective growth</h3>
+          <p>Encouraging women to share knowledge, support one another and build a stronger business community.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section profile" id="profile">
+    <div class="wrap profile-grid">
+      <div class="profile-intro reveal">
+        <div class="eyebrow">My professional journey</div>
+        <h2>Work that reflects what I believe in.</h2>
+        <p>Alongside my personal mission, I contribute through professional networks, advocacy and leadership roles. These are some of the communities and responsibilities connected to my journey.</p>
+      </div>
+      <div class="credentials reveal delay1">
+        <div class="credential">
+          <small>Entrepreneurship</small>
+          <h3>Co-founder</h3>
+          <p>Womenest</p>
+        </div>
+        <div class="credential">
+          <small>Chamber network</small>
+          <h3>Member</h3>
+          <p>Islamabad Women Chamber of Commerce and Industry</p>
+        </div>
+        <div class="credential">
+          <small>Advocacy</small>
+          <h3>Standing Committee</h3>
+          <p>Workplace Harassment and Advocacy (as provided)</p>
+        </div>
+        <div class="credential">
+          <small>Chapter leadership</small>
+          <h3>SVP</h3>
+          <p>Federal Islamabad Capital Chapter, PIW-DO (as provided)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="wrap contact-grid">
+      <div class="contact-info reveal">
+        <div class="eyebrow">A note from you</div>
+        <h2>I would love<br>to hear <em>from you.</em></h2>
+        <p>Whether you are a woman entrepreneur looking for direction, someone interested in collaboration, or simply have a thought to share, you are welcome to reach out. Tell me what is on your mind.</p>
+        <div class="contact-details">
+          <div><span>✉</span> Email contact — add official email</div>
+          <div><span>◉</span> WhatsApp — add official number</div>
+        </div>
+      </div>
+      <form class="form-card reveal delay1" id="contactForm">
+        <div class="form-row">
+          <div class="field">
+            <label for="name">YOUR NAME *</label>
+            <input id="name" name="name" required placeholder="Your full name">
+          </div>
+          <div class="field">
+            <label for="phone">PHONE / WHATSAPP *</label>
+            <input id="phone" name="phone" type="tel" required placeholder="+92 3XX XXXXXXX">
+          </div>
+        </div>
+        <div class="field">
+          <label for="email">EMAIL ADDRESS (OPTIONAL)</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="message">HOW CAN WE HELP? *</label>
+          <textarea id="message" name="message" required placeholder="Write your message here..."></textarea>
+          <div class="message-tools">
+            <button class="voice-btn" type="button" id="voice">🎙 Dictate message</button>
+            <span class="hint" id="voiceHint">Tap to speak instead of typing</span>
+          </div>
+        </div>
+        <button class="btn primary form-submit" type="submit">Send message via WhatsApp ↗</button>
+        <p class="form-note">This form opens WhatsApp with your message prepared. No information is stored on this demo page. Add the correct WhatsApp number in the JavaScript before publishing.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div class="footer-brand">Aisha <span>Mumtaz</span></div>
+    <p>My journey · My purpose · Together, we rise.</p>
+    <p>© <span id="year"></span> Aisha Mumtaz</p>
+  </div>
+</footer>
+
+<script>
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 20), { passive: true });
+
+const menu = document.getElementById('menu'), nav = document.getElementById('navlinks');
+menu.addEventListener('click', () => nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+  if (entry.isIntersecting) {
+    entry.target.classList.add('visible');
+    observer.unobserve(entry.target);
+  }
+}), { threshold: .12 });
+document.querySelectorAll('.reveal:not(.visible)').forEach(el => observer.observe(el));
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Replace this with her official WhatsApp number, international format, digits only.
+const WHATSAPP_NUMBER = '923329452100';
+const voiceBtn = document.getElementById('voice'), voiceHint = document.getElementById('voiceHint'), message = document.getElementById('message');
+let recognition = null, listening = false;
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+if (!SpeechRecognition) {
+  voiceBtn.disabled = true;
+  voiceHint.textContent = 'Voice input is not supported in this browser. Try Chrome.';
+} else {
+  recognition = new SpeechRecognition();
+  recognition.lang = 'ur-PK';
+  recognition.continuous = true;
+  recognition.interimResults = true;
+  recognition.onstart = () => {
+    listening = true;
+    voiceBtn.classList.add('recording');
+    voiceBtn.textContent = '■ Stop dictation';
+    voiceHint.textContent = 'Listening… speak naturally';
+  };
+  recognition.onresult = e => {
+    let finalText = '';
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      if (e.results[i].isFinal) finalText += e.results[i][0].transcript + ' ';
+    }
+    if (finalText) message.value += (message.value ? ' ' : '') + finalText.trim();
+  };
+  recognition.onerror = e => {
+    voiceHint.textContent = 'Voice input issue: ' + e.error;
+  };
+  recognition.onend = () => {
+    listening = false;
+    voiceBtn.classList.remove('recording');
+    voiceBtn.textContent = '🎙 Dictate message';
+    if (voiceHint.textContent === 'Listening… speak naturally') {
+      voiceHint.textContent = 'Dictation stopped. You can edit your message.';
+    }
+  };
+  voiceBtn.addEventListener('click', () => {
+    if (listening) recognition.stop();
+    else {
+      recognition.lang = 'ur-PK';
+      recognition.start();
+    }
+  });
+}
+
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  if (WHATSAPP_NUMBER.includes('X')) {
+    alert('Please add the official WhatsApp number in the JavaScript before publishing.');
+    return;
+  }
+  const data = new FormData(e.currentTarget);
+  const body = `Hello, my name is ${data.get('name')}.\nPhone: ${data.get('phone')}\nEmail: ${data.get('email') || 'Not provided'}\n\nMessage:\n${data.get('message')}`;
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(body)}`, '_blank', 'noopener');
+});
+</script>
+</body>
+</html>
